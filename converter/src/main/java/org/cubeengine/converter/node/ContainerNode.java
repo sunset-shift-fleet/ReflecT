@@ -51,9 +51,9 @@ public abstract class ContainerNode<V> extends Node<V>
             child = MapNode.emptyMap();
             this.set(path.getFirst(), child);
         }
-        if (child instanceof ContainerNode)
+        if (child instanceof ContainerNode containerNode)
         {
-            return ((ContainerNode)child).set(path.subPath(), node);
+            return containerNode.set(path.subPath(), node);
         }
         throw new InvalidPathException("Invalid Path: " + path.asString("/"));
     }
@@ -75,9 +75,9 @@ public abstract class ContainerNode<V> extends Node<V>
         {
             return child;
         }
-        if (child instanceof ContainerNode)
+        if (child instanceof ContainerNode node)
         {
-            return ((ContainerNode)child).get(path.subPath());
+            return node.get(path.subPath());
         }
         throw new InvalidPathException("Invalid Path: " + path.asString("/"));
     }
@@ -101,9 +101,9 @@ public abstract class ContainerNode<V> extends Node<V>
         {
             return null;
         }
-        if (child instanceof ContainerNode)
+        if (child instanceof ContainerNode node)
         {
-            return ((ContainerNode)child).remove(path.subPath());
+            return node.remove(path.subPath());
         }
         throw new InvalidPathException("Invalid Path: " + path.asString("/"));
     }

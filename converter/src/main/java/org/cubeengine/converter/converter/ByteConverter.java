@@ -37,9 +37,9 @@ public class ByteConverter extends SimpleConverter<Byte>
     @Override
     public Byte fromNode(Node node) throws ConversionException
     {
-        if (node instanceof ByteNode)
+        if (node instanceof ByteNode byteNode)
         {
-            return ((ByteNode)node).getValue();
+            return byteNode.getValue();
         }
         String s = node.asText();
         try

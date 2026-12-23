@@ -43,9 +43,9 @@ public class LocaleConverter extends SimpleConverter<Locale>
     @Override
     public Locale fromNode(Node node) throws ConversionException
     {
-        if (node instanceof StringNode)
+        if (node instanceof StringNode stringNode)
         {
-            String localeTag = ((StringNode)node).getValue().trim();
+            String localeTag = stringNode.getValue().trim();
 
             localeTag = localeTag.replace("-", "_");
 

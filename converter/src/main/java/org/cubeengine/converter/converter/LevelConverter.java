@@ -43,18 +43,18 @@ public class LevelConverter extends SimpleConverter<Level>
     @Override
     public Level fromNode(Node node) throws ConversionException
     {
-        if (node instanceof StringNode)
+        if (node instanceof StringNode stringNode)
         {
             try
             {
-                return Level.parse(((StringNode)node).getValue());
+                return Level.parse(stringNode.getValue());
             }
             catch (IllegalArgumentException e)
             {
-                throw ConversionException.of(this, node, "Unknown Level: " + ((StringNode)node).getValue(), e);
+                throw ConversionException.of(this, node, "Unknown Level: " + stringNode.getValue(), e);
             }
         }
-        else if (node instanceof BooleanNode && !((BooleanNode)node).getValue())
+        else if (node instanceof BooleanNode booleanNode && !booleanNode.getValue())
         {
             // OFF is interpreted as a boolean false, ALL as a boolean true
             if ((Boolean)node.getValue())

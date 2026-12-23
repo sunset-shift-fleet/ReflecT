@@ -22,6 +22,7 @@
  */
 package org.cubeengine.reflect.exception;
 
+import java.io.Serial;
 import java.lang.reflect.Field;
 
 import org.cubeengine.converter.node.Path;
@@ -32,6 +33,7 @@ import org.cubeengine.reflect.Section;
  */
 public class InvalidReflectedObjectException extends RuntimeException
 {
+    @Serial
     private static final long serialVersionUID = -492268712863444129L;
 
     public InvalidReflectedObjectException(String message)

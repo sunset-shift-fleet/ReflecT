@@ -235,16 +235,16 @@ public abstract class Reflected<CodecT extends Codec, SerialType> implements Sec
                     return null;
                 }
                 // check if genericSuperclass is ParametrizedType
-                if (genericSuperclass instanceof ParameterizedType)
+                if (genericSuperclass instanceof ParameterizedType type)
                 {
                     // get First gType
-                    Type gType = ((ParameterizedType)genericSuperclass).getActualTypeArguments()[0];
+                    Type gType = type.getActualTypeArguments()[0];
                     // check if it is codec
-                    if (gType instanceof Class && Codec.class.isAssignableFrom((Class<?>)gType))
+                    if (gType instanceof Class<?> class1 && Codec.class.isAssignableFrom(class1))
                     {
                         return (Class<CodecT>)gType;
                     }
-                    genericSuperclass = ((ParameterizedType)genericSuperclass).getRawType();
+                    genericSuperclass = type.getRawType();
                 }
             }
             return null;
@@ -447,13 +447,13 @@ public abstract class Reflected<CodecT extends Codec, SerialType> implements Sec
                 {
                     this.addInheritedField(field);
                 }
-                else if (value instanceof Section && defaultValue instanceof Section)
+                else if (value instanceof Section section1 && defaultValue instanceof Section section2)
                 {
-                    this.updateInheritance((Section)value, (Section)defaultValue, converter);
+                    this.updateInheritance(section1, section2, converter);
                 }
-                else if (type instanceof ParameterizedType)
+                else if (type instanceof ParameterizedType parameterizedType)
                 {
-                    updateSectionMapInheritance(converter, (ParameterizedType)type, value, defaultValue);
+                    updateSectionMapInheritance(converter, parameterizedType, value, defaultValue);
                 }
             }
         }
