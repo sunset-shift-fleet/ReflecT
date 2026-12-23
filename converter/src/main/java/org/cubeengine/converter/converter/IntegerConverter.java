@@ -40,9 +40,9 @@ public class IntegerConverter extends SimpleConverter<Integer>
     @Override
     public Integer fromNode(Node node) throws ConversionException
     {
-        if (node instanceof IntNode intNode)
+        if (node instanceof IntNode)
         {
-            return intNode.getValue();
+            return ((IntNode)node).getValue();
         }
         String s = node.asText();
         try

@@ -304,18 +304,18 @@ public class ConverterManager
         try
         {
             Class<T> clazz;
-            if (type instanceof ParameterizedType parameterizedType)
+            if (type instanceof ParameterizedType)
             {
-                clazz = (Class<T>)parameterizedType.getRawType();
+                clazz = (Class<T>)((ParameterizedType)type).getRawType();
             }
             else
             {
                 clazz = (Class<T>)type;
             }
             Converter converter = matchConverter(clazz);
-            if (type instanceof ParameterizedType parameterizedType1 && !(converter instanceof GenericConverter))
+            if (type instanceof ParameterizedType && !(converter instanceof GenericConverter))
             {
-                type = parameterizedType1.getRawType();
+                type = ((ParameterizedType)type).getRawType();
             }
             return (T)converter.fromNode(node, type, this);
         }
@@ -337,9 +337,9 @@ public class ConverterManager
      */
     protected Object fromNode(Node node, Type type) throws ConversionException
     {
-        if (type instanceof Class class1 && class1.isArray())
+        if (type instanceof Class && ((Class)type).isArray())
         {
-            return getConverterByClass(ArrayConverter.class).fromNode(node, class1, this);
+            return getConverterByClass(ArrayConverter.class).fromNode(node, (Class)type, this);
         }
         return null;
     }

@@ -40,9 +40,9 @@ public class LongConverter extends SimpleConverter<Long>
     @Override
     public Long fromNode(Node node) throws ConversionException
     {
-        if (node instanceof LongNode longNode)
+        if (node instanceof LongNode)
         {
-            return longNode.getValue();
+            return ((LongNode)node).getValue();
         }
         String s = node.asText();
         try

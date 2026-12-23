@@ -40,9 +40,9 @@ public class DoubleConverter extends SimpleConverter<Double>
     @Override
     public Double fromNode(Node node) throws ConversionException
     {
-        if (node instanceof DoubleNode doubleNode)
+        if (node instanceof DoubleNode)
         {
-            return doubleNode.getValue();
+            return ((DoubleNode)node).getValue();
         }
         String s = node.asText();
         try

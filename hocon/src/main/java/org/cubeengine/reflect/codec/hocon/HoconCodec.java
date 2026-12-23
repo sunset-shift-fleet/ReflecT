@@ -92,23 +92,23 @@ public class HoconCodec extends ReaderWriterFileCodec
 
     private void buildHoconMap(Map<String, Object> map, String path, Node node)
     {
-        if (node instanceof MapNode mapNode)
+        if (node instanceof MapNode)
         {
-            if (mapNode.isEmpty())
+            if (((MapNode)node).isEmpty())
             {
                 map.put(path, new LinkedHashMap<String, Object>());
             }
             else
             {
-                for (Map.Entry<String, Node> entry : mapNode.getMappedNodes().entrySet())
+                for (Map.Entry<String, Node> entry : ((MapNode)node).getMappedNodes().entrySet())
                 {
                     buildHoconMap(map, path + ("".equals(path) ? "" : ".") + entry.getKey(), entry.getValue());
                 }
             }
         }
-        else if (node instanceof ListNode listNode)
+        else if (node instanceof ListNode)
         {
-            map.put(path, getHoconList(listNode));
+            map.put(path, getHoconList((ListNode)node));
         }
         else
         {
@@ -121,13 +121,13 @@ public class HoconCodec extends ReaderWriterFileCodec
         List<Object> list = new LinkedList<Object>();
         for (Node node : listNode.getValue())
         {
-            if (node instanceof MapNode mapNode)
+            if (node instanceof MapNode)
             {
-                list.add(getHoconMap(mapNode));
+                list.add(getHoconMap((MapNode)node));
             }
-            else if (node instanceof ListNode listNode1)
+            else if (node instanceof ListNode)
             {
-                list.add(getHoconList(listNode1));
+                list.add(getHoconList((ListNode)node));
             }
             else
             {

@@ -235,16 +235,16 @@ public abstract class Reflected<CodecT extends Codec, SerialType> implements Sec
                     return null;
                 }
                 // check if genericSuperclass is ParametrizedType
-                if (genericSuperclass instanceof ParameterizedType type)
+                if (genericSuperclass instanceof ParameterizedType)
                 {
                     // get First gType
-                    Type gType = type.getActualTypeArguments()[0];
+                    Type gType = ((ParameterizedType)genericSuperclass).getActualTypeArguments()[0];
                     // check if it is codec
-                    if (gType instanceof Class<?> class1 && Codec.class.isAssignableFrom(class1))
+                    if (gType instanceof Class && Codec.class.isAssignableFrom((Class<?>)gType))
                     {
                         return (Class<CodecT>)gType;
                     }
-                    genericSuperclass = type.getRawType();
+                    genericSuperclass = ((ParameterizedType)genericSuperclass).getRawType();
                 }
             }
             return null;
@@ -447,13 +447,13 @@ public abstract class Reflected<CodecT extends Codec, SerialType> implements Sec
                 {
                     this.addInheritedField(field);
                 }
-                else if (value instanceof Section section1 && defaultValue instanceof Section section2)
+                else if (value instanceof Section && defaultValue instanceof Section)
                 {
-                    this.updateInheritance(section1, section2, converter);
+                    this.updateInheritance((Section)value, (Section)defaultValue, converter);
                 }
-                else if (type instanceof ParameterizedType parameterizedType)
+                else if (type instanceof ParameterizedType)
                 {
-                    updateSectionMapInheritance(converter, parameterizedType, value, defaultValue);
+                    updateSectionMapInheritance(converter, (ParameterizedType)type, value, defaultValue);
                 }
             }
         }

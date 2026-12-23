@@ -98,9 +98,9 @@ public class YamlCodec extends ReaderWriterFileCodec
         try
         {
             ReflectedFile fRef = null;
-            if (reflected instanceof ReflectedFile file)
+            if (reflected instanceof ReflectedFile)
             {
-                fRef = file;
+                fRef = (ReflectedFile)reflected;
             }
             if (fRef != null && fRef.head() != null && fRef.head().length != 0)
             {
@@ -133,9 +133,9 @@ public class YamlCodec extends ReaderWriterFileCodec
         if (!(value instanceof NullNode))
         {
             // String-Node ?
-            if (value instanceof StringNode node)
+            if (value instanceof StringNode)
             {
-                String string = node.getValue();
+                String string = ((StringNode)value).getValue();
                 // MultiLine String
                 if (string.contains(LINE_BREAK))
                 {
@@ -257,21 +257,21 @@ public class YamlCodec extends ReaderWriterFileCodec
                 writer.append(LINE_BREAK);
             }
             writer.append(getOffset(offset)).append(OFFSET).append("- ");
-            if (listedNode instanceof MapNode node1)
+            if (listedNode instanceof MapNode)
             {
-                if (node1.isEmpty())
+                if (((MapNode)listedNode).isEmpty())
                 {
                     writer.append("{}");
                 }
                 else
                 {
-                    convertMapNode(writer, node1, offset + 2, true);
+                    convertMapNode(writer, (MapNode)listedNode, offset + 2, true);
                 }
                 endOfMapOrList = true;
             }
-            else if (listedNode instanceof ListNode node)
+            else if (listedNode instanceof ListNode)
             {
-                convertListNode(writer, node, offset + 1);
+                convertListNode(writer, (ListNode)listedNode, offset + 1);
                 endOfMapOrList = true;
             }
             else

@@ -127,9 +127,9 @@ public class SectionConverter implements ClassedConverter<Section>
                 Node prevNode = baseNode.get(getPathFor(field));
                 if (prevNode instanceof MapNode)
                 {
-                    if (newNode instanceof MapNode node)
+                    if (newNode instanceof MapNode)
                     {
-                        for (Entry<String, Node> entry : node.getMappedNodes().entrySet())
+                        for (Entry<String, Node> entry : ((MapNode)newNode).getMappedNodes().entrySet())
                         {
                             ((MapNode)prevNode).set(entry.getKey(), entry.getValue());
                         }
@@ -198,9 +198,9 @@ public class SectionConverter implements ClassedConverter<Section>
 
     private void handleException(Exception e, Section section, Field field)
     {
-        if (e instanceof InvalidReflectedObjectException exception)
+        if (e instanceof InvalidReflectedObjectException)
         {
-            throw exception;
+            throw (InvalidReflectedObjectException)e;
         }
         else if (e instanceof IllegalAccessException)
         {

@@ -42,9 +42,9 @@ public class DateConverter extends SimpleConverter<Date>
     @Override
     public Date fromNode(Node node) throws ConversionException
     {
-        if (node instanceof StringNode stringNode)
+        if (node instanceof StringNode)
         {
-            return Date.valueOf(stringNode.getValue());
+            return Date.valueOf(((StringNode)node).getValue());
         }
         throw ConversionException.of(this, node, "Node incompatible with Date!");
     }

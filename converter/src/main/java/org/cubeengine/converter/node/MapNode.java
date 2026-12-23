@@ -159,9 +159,9 @@ public class MapNode extends ContainerNode<Map<String, Node>>
 
     public void inheritFrom(Node node)
     {
-        if (node instanceof MapNode mapNode1)
+        if (node instanceof MapNode)
         {
-            Map<String, Node> inheritFrom = mapNode1.getMappedNodes();
+            Map<String, Node> inheritFrom = ((MapNode)node).getMappedNodes();
             for (Entry<String, Node> entry : inheritFrom.entrySet())
             {
                 Node mapped = mappedNodes.get(entry.getKey());
@@ -171,9 +171,9 @@ public class MapNode extends ContainerNode<Map<String, Node>>
                     inherited.setInherited(true);
                     this.mappedNodes.put(entry.getKey(), inherited);
                 }
-                if (mapped instanceof MapNode mapNode)
+                if (mapped instanceof MapNode)
                 {
-                    mapNode.inheritFrom(entry.getValue());
+                    ((MapNode)mapped).inheritFrom(entry.getValue());
                 }
             }
         }

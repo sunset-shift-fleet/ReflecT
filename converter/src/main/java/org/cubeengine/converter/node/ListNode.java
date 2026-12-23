@@ -124,10 +124,10 @@ public class ListNode extends ContainerNode
         Set<Node> nodesToRemove = new HashSet<Node>();
         for (Node node : this.getValue())
         {
-            if (node instanceof ContainerNode containerNode)
+            if (node instanceof ContainerNode)
             {
-                containerNode.cleanUpEmptyNodes();
-                if (containerNode.isEmpty())
+                ((ContainerNode)node).cleanUpEmptyNodes();
+                if (((ContainerNode)node).isEmpty())
                 {
                     nodesToRemove.add(node);
                 }

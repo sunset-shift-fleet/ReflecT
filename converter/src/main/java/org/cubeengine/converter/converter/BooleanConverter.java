@@ -40,9 +40,9 @@ public class BooleanConverter extends SimpleConverter<Boolean>
     @Override
     public Boolean fromNode(Node node) throws ConversionException
     {
-        if (node instanceof BooleanNode booleanNode)
+        if (node instanceof BooleanNode)
         {
-            return booleanNode.getValue();
+            return ((BooleanNode)node).getValue();
         }
         String s = node.asText();
         if (s == null)

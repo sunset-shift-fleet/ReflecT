@@ -40,9 +40,9 @@ public class StringConverter extends SimpleConverter<String>
     @Override
     public String fromNode(Node node) throws ConversionException
     {
-        if (node instanceof StringNode stringNode)
+        if (node instanceof StringNode)
         {
-            return stringNode.getValue().trim();
+            return ((StringNode)node).getValue().trim();
         }
         return node.asText().trim();
     }

@@ -123,16 +123,16 @@ public class NBTCodec extends StreamFileCodec
     {
         if (value instanceof Tag)
         {
-            if (value instanceof CompoundTag tag1)
+            if (value instanceof CompoundTag)
             {
                 MapNode mapNode = MapNode.emptyMap();
-                this.toMapNode(mapNode, tag1.getValue());
+                this.toMapNode(mapNode, ((CompoundTag)value).getValue());
                 return mapNode;
             }
-            else if (value instanceof ListTag tag)
+            else if (value instanceof ListTag)
             {
                 ListNode listNode = ListNode.emptyList();
-                for (Object o : tag.getValue())
+                for (Object o : ((ListTag)value).getValue())
                 {
                     listNode.addNode(this.toNode(o));
                 }
@@ -181,17 +181,17 @@ public class NBTCodec extends StreamFileCodec
 
     private Tag<?> convertValue(String name, Node value)
     {
-        if (value instanceof MapNode node1)
+        if (value instanceof MapNode)
         {
             CompoundMap map = new CompoundMap();
-            this.convertMap(map, node1.getValue(), node1);
+            this.convertMap(map, ((MapNode)value).getValue(), (MapNode)value);
             return new CompoundTag(name, map);
         }
-        else if (value instanceof ListNode listNode)
+        else if (value instanceof ListNode)
         {
             List<Tag> tagList = new ArrayList<Tag>();
             java.lang.Integer i = 0;
-            for (Node node : listNode.getValue())
+            for (Node node : ((ListNode)value).getValue())
             {
                 i++;
                 tagList.add(this.convertValue(i.toString(), node));

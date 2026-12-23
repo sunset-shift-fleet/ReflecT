@@ -40,9 +40,9 @@ public class FloatConverter extends SimpleConverter<Float>
     @Override
     public Float fromNode(Node node) throws ConversionException
     {
-        if (node instanceof FloatNode floatNode)
+        if (node instanceof FloatNode)
         {
-            return floatNode.getValue();
+            return ((FloatNode)node).getValue();
         }
         String s = node.asText();
         try

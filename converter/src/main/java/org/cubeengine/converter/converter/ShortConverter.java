@@ -40,9 +40,9 @@ public class ShortConverter extends SimpleConverter<Short>
     @Override
     public Short fromNode(Node node) throws ConversionException
     {
-        if (node instanceof ShortNode shortNode)
+        if (node instanceof ShortNode)
         {
-            return shortNode.getValue();
+            return ((ShortNode)node).getValue();
         }
         String s = node.asText();
         try
